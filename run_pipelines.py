@@ -32,6 +32,7 @@ class Pipeline:
     output_file: str  # filename this pipeline's output lands at, directly inside output_dir
     script: str | None = None  # module (via -m) unless this is set to a plain script path
     post: Callable[[Path, Path], None] | None = None  # (output_dir, venv_python) -> None, run after a successful call
+    former_repo: str | None = None  # pre-rename directory name, used if `repo` isn't checked out yet
 
 
 _CONVERT_TTL_TO_NT_SCRIPT = (
@@ -66,17 +67,20 @@ PIPELINES = [
                      "--out", str(out / "biblio.nt")],
         output_file="biblio.nt",
     ),
-    # archive-etl (MARC collection records) was retired: findingaid-etl's EAD
+    # archive-marc-etl (MARC collection records) was retired: archive-etl's EAD
     # carries the same collection-level facts plus the full hierarchy.
     Pipeline(
-        "findingaid", "findingaid-etl",
+        "findingaid", "archive-etl",
         lambda out: ["-m", "findingaid_etl.cli", "--source", "oai", "--stream",
                      "--out", str(out / "findingaid.nt")],
         output_file="findingaid.nt",
+        # Renamed from findingaid-etl on 2026-11-30; keep running from a clone
+        # that still has the old directory name until it's moved.
+        former_repo="findingaid-etl",
     ),
     Pipeline(
         "iiif", "iisg-iiif",
-        # Reads its manifest links out of findingaid-etl's and biblio-etl's
+        # Reads its manifest links out of archive-etl's and biblio-etl's
         # output, so it runs after both (on the previous run's file, if either
         # failed today). Makes no requests to IISG.
         lambda out: ["-m", "iisg_iiif.cli",
@@ -155,6 +159,8 @@ def load_dotenv(path: Path) -> None:
 
 def run_one(pipeline: Pipeline, pipelines_root: Path, output_dir: Path, log_dir: Path) -> tuple[bool, float]:
     repo_dir = pipelines_root / pipeline.repo
+    if not repo_dir.exists() and pipeline.former_repo and (pipelines_root / pipeline.former_repo).exists():
+        repo_dir = pipelines_root / pipeline.former_repo
     venv_python = repo_dir / ".venv" / "bin" / "python"
     log_path = log_dir / f"{pipeline.name}.log"
 

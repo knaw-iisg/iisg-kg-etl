@@ -3,7 +3,7 @@
 Runs all eight KNAW/IISG linked-data ETL pipelines in one go and collects
 their output locally:
 [biblio-etl](https://github.com/knaw-iisg/biblio-etl),
-[findingaid-etl](https://github.com/knaw-iisg/findingaid-etl),
+[archive-etl](https://github.com/knaw-iisg/archive-etl),
 [iisg-iiif](https://github.com/knaw-iisg/iisg-iiif),
 [authorities-etl](https://github.com/knaw-iisg/authorities-etl),
 [events-etl](https://github.com/knaw-iisg/events-etl),
