@@ -1,9 +1,8 @@
 # iisg-kg-etl
 
-Runs all nine KNAW/IISG linked-data ETL pipelines in one go and collects
+Runs all eight KNAW/IISG linked-data ETL pipelines in one go and collects
 their output locally:
 [biblio-etl](https://github.com/knaw-iisg/biblio-etl),
-[archive-etl](https://github.com/knaw-iisg/archive-etl),
 [findingaid-etl](https://github.com/knaw-iisg/findingaid-etl),
 [iisg-iiif](https://github.com/knaw-iisg/iisg-iiif),
 [authorities-etl](https://github.com/knaw-iisg/authorities-etl),
@@ -67,7 +66,7 @@ python api.py   # serves output/ on http://127.0.0.1:8787
 
 | Endpoint | Returns |
 |---|---|
-| `GET /graphs` | JSON listing of all nine pipelines: name, filename, availability, size, last-modified |
+| `GET /graphs` | JSON listing of all eight pipelines: name, filename, availability, size, last-modified |
 | `GET /graphs/<name>` | that pipeline's output file (e.g. `/graphs/biblio` -> `biblio.nt`), as a download |
 
 `<name>` is one of:
@@ -75,7 +74,6 @@ python api.py   # serves output/ on http://127.0.0.1:8787
 | Name | File |
 |---|---|
 | `biblio` | `biblio.nt` |
-| `archive` | `archive.nt` |
 | `findingaid` | `findingaid.nt` |
 | `iiif` | `iiif.nt` |
 | `authorities` | `authorities.nt` |
@@ -126,10 +124,9 @@ directory.
 
 ## Notes
 
-- The four MARC/OAI-PMH pipelines (biblio, archive, findingaid, authorities)
-  run with `--stream`, writing N-Triples instead of building one in-memory
-  graph -- the safer default for an unbounded daily harvest of the full
-  catalog.
+- The three OAI-PMH pipelines (biblio, findingaid, authorities) run with
+  `--stream`, writing N-Triples instead of building one in-memory graph --
+  the safer default for an unbounded daily harvest of the full catalog.
 - orcid-etl's personally-identifying curation data (`colleagues.yaml`, its
   ORCID cache, its quality report) stays in that repo's own `--data-dir`;
   only the resulting N-Triples file is redirected into `output/`. Same for

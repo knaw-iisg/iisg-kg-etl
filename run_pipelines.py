@@ -66,12 +66,8 @@ PIPELINES = [
                      "--out", str(out / "biblio.nt")],
         output_file="biblio.nt",
     ),
-    Pipeline(
-        "archive", "archive-etl",
-        lambda out: ["-m", "archive_etl.cli", "--source", "oai", "--stream",
-                     "--out", str(out / "archive.nt")],
-        output_file="archive.nt",
-    ),
+    # archive-etl (MARC collection records) was retired: findingaid-etl's EAD
+    # carries the same collection-level facts plus the full hierarchy.
     Pipeline(
         "findingaid", "findingaid-etl",
         lambda out: ["-m", "findingaid_etl.cli", "--source", "oai", "--stream",
