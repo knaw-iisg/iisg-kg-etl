@@ -71,7 +71,7 @@ PIPELINES = [
     # carries the same collection-level facts plus the full hierarchy.
     Pipeline(
         "findingaid", "archive-etl",
-        lambda out: ["-m", "findingaid_etl.cli", "--source", "oai", "--stream",
+        lambda out: ["-m", "archive_etl.cli", "--source", "oai", "--stream",
                      "--out", str(out / "findingaid.nt")],
         output_file="findingaid.nt",
         # Renamed from findingaid-etl on 2026-11-30; keep running from a clone
