@@ -6,7 +6,7 @@ their output locally:
 [archive-etl](https://github.com/knaw-iisg/archive-etl),
 [iisg-iiif](https://github.com/knaw-iisg/iisg-iiif),
 [authorities-etl](https://github.com/knaw-iisg/authorities-etl),
-[events-etl](https://github.com/knaw-iisg/events-etl),
+[website-etl](https://github.com/knaw-iisg/website-etl) (formerly events-etl),
 [orcid-etl](https://github.com/knaw-iisg/orcid-etl),
 [dataverse-etl](https://github.com/knaw-iisg/dataverse-etl) and
 [identity-etl](https://github.com/knaw-iisg/identity-etl).
@@ -77,7 +77,7 @@ python api.py   # serves output/ on http://127.0.0.1:8787
 | `findingaid` | `findingaid.nt` |
 | `iiif` | `iiif.nt` |
 | `authorities` | `authorities.nt` |
-| `events` | `events.nt` |
+| `events` | `events.nt` (from website-etl) |
 | `orcid` | `orcid.nt` |
 | `dataverse` | `dataverse.nt` |
 | `identity` | `identity.nt` |
@@ -86,7 +86,7 @@ python api.py   # serves output/ on http://127.0.0.1:8787
 `/graphs/dataverse.nt`) -- same file, for bulk loaders that pick their
 parser from the URL's extension rather than the `Content-Type` header.
 
-Every pipeline's output is N-Triples. events-etl, orcid-etl, dataverse-etl
+Every pipeline's output is N-Triples. orcid-etl, dataverse-etl
 and identity-etl each only write Turtle themselves (no `--format` flag of
 their own) -- `run_pipelines.py` converts their output to N-Triples right
 after each run, via that pipeline's own venv's already-installed `rdflib`

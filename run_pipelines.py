@@ -96,14 +96,17 @@ PIPELINES = [
         output_file="authorities.nt",
     ),
     Pipeline(
-        "events", "events-etl",
-        lambda out: ["-m", "events_etl.cli", "--source", "web",
-                     "--out", str(out / "events.ttl")],
+        "events", "website-etl",
+        # website-etl (formerly events-etl) covers the IISG website, so far its
+        # events pages. Since v0.1.0 its CLI writes N-Triples itself for an
+        # --out path ending in .nt. The pipeline keeps its "events" name and
+        # events.nt output, which other tools already read.
+        lambda out: ["-m", "website_etl.cli", "--source", "web",
+                     "--out", str(out / "events.nt")],
         output_file="events.nt",
-        # events-etl's own CLI only writes Turtle (no --format flag) -- convert
-        # to N-Triples here instead, via its own venv's rdflib, so every
-        # pipeline's output ends up in the same format.
-        post=lambda out, venv_python: convert_to_nt(venv_python, out / "events.ttl", out / "events.nt"),
+        # Renamed from events-etl on 2026-12-19; keep running from a clone
+        # that still has the old directory name until it's moved.
+        former_repo="events-etl",
     ),
     Pipeline(
         "orcid", "orcid-etl",
